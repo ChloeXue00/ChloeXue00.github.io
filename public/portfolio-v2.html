@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="薛凤翔的 AI 产品经理作品集：Agent 产品设计、Grok Bot 竞品实测、VLA 与模型评测。"
+      content="薛凤翔的 AI 产品经理作品集：Agent 产品设计、腾讯 ADP Agent + Workflow 实战、Grok Bot 竞品实测、VLA 与模型评测。"
     />
     <meta property="og:title" content="薛凤翔｜AI 产品经理作品集" />
     <meta
@@ -448,6 +448,9 @@
       }
       #grok {
         background: var(--paper);
+      }
+      #adp {
+        background: var(--surface);
       }
       .grokcase {
         overflow: hidden;
@@ -1318,6 +1321,7 @@
         }
         #agent,
         #grok,
+        #adp,
         #vla,
         #model,
         #strategy,
@@ -1400,7 +1404,7 @@
         </button>
         <div class="links" id="links">
           <a href="#agent">Agent 产品</a><a href="#grok">竞品实测</a
-          ><a href="#vla">VLA 评测</a><a href="#model">模型评测</a
+          ><a href="#adp">ADP 实战</a><a href="#vla">VLA 评测</a><a href="#model">模型评测</a
           ><a href="#strategy">战略项目</a><a href="#more">更多案例</a
           ><a href="#contact">联系</a>
         </div>
@@ -1689,10 +1693,84 @@
         </div>
       </section>
 
+      <section id="adp">
+        <div class="wrap">
+          <div class="shead">
+            <div class="sindex">03 · Agent workflow</div>
+            <div>
+              <h2>腾讯 ADP 门店促销执行助手</h2>
+              <p>
+                用主控 Agent、参数化 Workflow 与三个专业 Agent，把促销上线前的政策、库存和审批核验组织成一条可追踪、可停止的执行链。
+              </p>
+            </div>
+          </div>
+          <article class="grokcase">
+            <div class="grokintro">
+              <div>
+                <div class="chips">
+                  <span class="chip blue">个人项目</span>
+                  <span class="chip blue">ADP 内部调试</span>
+                  <span class="chip boundary" style="color: #7a4a0c">合成数据 · 未发布</span>
+                </div>
+                <h3>让 Agent 解释业务，让 Workflow 守住执行边界</h3>
+                <p>
+                  门店促销不是固定先后顺序的表单：政策条件会改变库存需求，库存缺口又会影响最终上线决策。方案用 Workflow 固定字段、计算与状态机，再由专业 Agent 分别解释政策证据、库存风险和最终建议。
+                </p>
+                <div class="caseactions" style="margin-top: 24px">
+                  <a class="btn" href="adp-store-ops-manual.html">打开图解说明书</a>
+                  <a class="btn paper" href="https://github.com/ChloeXue00/adp_store_op_assistant" target="_blank" rel="noopener noreferrer">查看 GitHub ↗</a>
+                </div>
+              </div>
+              <div class="grokfacts">
+                <div class="grokfact">
+                  <b>执行架构</b><span>主控 → Workflow → 政策 → 库存 → 决策 → 汇总</span>
+                </div>
+                <div class="grokfact">
+                  <b>代表结果</b><span>C02 返回 CONDITIONAL，库存缺口 40 件</span>
+                </div>
+                <div class="grokfact">
+                  <b>安全门禁</b><span>缺少 SKU 时停止下游；补货、改价、通知和发布需人工审批</span>
+                </div>
+                <div class="grokfact">
+                  <b>证据边界</b><span>验证了主控中转的串行链路，未证明原生 Teammate 点对点移交</span>
+                </div>
+              </div>
+            </div>
+            <div class="grokbody">
+              <div class="grokinsights">
+                <h4>这次实战验证了什么</h4>
+                <ol>
+                  <li><b>分工要靠结构化交接</b>每个 Agent 只接收完成自己职责所需的字段，避免政策 Agent 顺手判断库存、库存 Agent 重复政策核验。</li>
+                  <li><b>确定性计算放进 Workflow</b>库存公式、必填字段和终态优先级由代码与规则控制，模型负责解释，不改写数值。</li>
+                  <li><b>Bad Case 是产品资产</b>记录了工具未绑定、输入变量为空、Agent 越界和旧事实并行等问题，并把修复转成回归规则。</li>
+                </ol>
+                <div class="grokdecision">
+                  <strong>内部调试证据：</strong>C02 的一次完整 Workflow 运行耗时 11.6 秒、2021 tokens；M01 缺少 SKU 时返回 NEEDS_INFO，未触发下游调用。以上均为合成数据下的单次或有限次验证，不代表生产效果。
+                </div>
+              </div>
+              <div class="grokgallery">
+                <figure class="grokshot">
+                  <img src="assets/adp-conditional-result.jpg" alt="腾讯 ADP 门店促销助手返回 CONDITIONAL 的调试结果" />
+                  <figcaption>代表用例 C02 · 库存不足，返回条件通过与补货建议</figcaption>
+                </figure>
+                <figure class="grokshot">
+                  <img src="assets/adp-app-claw-debug.jpg" alt="腾讯 ADP Claw 应用调试配置页面" />
+                  <figcaption>应用配置 · Claw 模式与调试入口</figcaption>
+                </figure>
+                <figure class="grokshot">
+                  <img src="assets/adp-workflow-early.jpg" alt="腾讯 ADP Workflow 节点编辑画面" />
+                  <figcaption>Workflow · 参数、节点和输出逐步收敛</figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="vla">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">03 · VLA evaluation</div>
+            <div class="sindex">04 · VLA evaluation</div>
             <div>
               <h2>VLA 场景理解与决策评测台</h2>
               <p>
@@ -1840,7 +1918,7 @@
       <section id="model">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">04 · Model evaluation</div>
+            <div class="sindex">05 · Model evaluation</div>
             <div>
               <h2>Google Gemini 与生成式 AI 模型评测</h2>
               <p>
@@ -1952,7 +2030,7 @@
       <section id="strategy">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">05 · Strategy case</div>
+            <div class="sindex">06 · Strategy case</div>
             <div>
               <h2>小米生态方向｜智能家居战略研究</h2>
               <p>
@@ -2012,7 +2090,7 @@
       <section id="more">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">06 · More evidence</div>
+            <div class="sindex">07 · More evidence</div>
             <div>
               <h2>更多产品闭环</h2>
               <p>
@@ -2067,7 +2145,7 @@
       <section id="contact">
         <div class="wrap contact">
           <div>
-            <div class="sindex" style="color: var(--lime)">07 · Contact</div>
+            <div class="sindex" style="color: var(--lime)">08 · Contact</div>
             <h2>如果你在找能把模型能力收敛成产品决策的人，我们可以继续聊。</h2>
             <div class="details">
               <span>手机 / 微信：<a href="tel:15618179903">15618179903</a></span
