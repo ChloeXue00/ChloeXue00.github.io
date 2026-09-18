@@ -446,6 +446,51 @@
         margin-bottom: 5px;
         color: var(--lime);
       }
+      .prototypeproof {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: center;
+        padding: 26px 42px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background: #171b22;
+      }
+      .prototypeproof small {
+        display: block;
+        color: var(--lime);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .prototypeproof h4 {
+        margin-top: 8px;
+        color: #fff;
+        font-size: 20px;
+      }
+      .prototypeproof p {
+        margin: 8px 0 0;
+        color: #bfc5cf;
+        font-size: 13px;
+      }
+      .prototypeproof .proofaction {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .prototypeproof .proofaction a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: var(--lime);
+        color: #11151b;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .prototypeproof .proofaction a:hover {
+        transform: translateY(-1px);
+      }
       #grok {
         background: var(--paper);
       }
@@ -1222,6 +1267,13 @@
         .casecopy {
           padding: 26px;
         }
+        .prototypeproof {
+          grid-template-columns: 1fr;
+          padding: 24px 23px;
+        }
+        .prototypeproof .proofaction {
+          justify-content: flex-start;
+        }
         .footerin {
           flex-direction: column;
         }
@@ -1578,6 +1630,18 @@
                 <li><b>用户能控制</b>关键权限和高风险操作由用户确认。</li>
                 <li><b>团队可追踪</b>每次执行都有状态、产物和失败记录。</li>
               </ul>
+            </div>
+            <div class="prototypeproof">
+              <div>
+                <small>DELIVERY EVIDENCE · MVP DEMO</small>
+                <h4>Elo 设置与账号体系可交互原型</h4>
+                <p>
+                  将个人资料、订阅管理、偏好设置和归档管理拆成清晰的信息架构，并补齐编辑、保存、取消、支付确认与结果反馈等关键状态。该原型用于方案评审与交互验证，不代表已上线。
+                </p>
+              </div>
+              <div class="proofaction">
+                <a href="https://chloexue00.github.io/elo-settings-mvp/" target="_blank" rel="noopener">打开可交互原型 →</a>
+              </div>
             </div>
           </article>
         </div>
