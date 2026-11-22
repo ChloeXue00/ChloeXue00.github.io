@@ -1394,6 +1394,7 @@
     <link rel="stylesheet" href="/assets/portfolio-ribbon.css" />
     <link rel="stylesheet" href="/assets/elo-walkthrough.css" />
     <script defer src="/assets/elo-walkthrough.js"></script>
+    <script defer src="/assets/elo-automation-embed.js"></script>
     <script defer src="/assets/portfolio-ribbon.js"></script>
   </head>
   <body>
@@ -1583,7 +1584,7 @@
                   <li><b>项目隔离</b>不同项目的资料与记忆默认不混用。</li>
                 </ul>
               </article>
-              <article class="agentstep">
+              <article class="agentstep" id="automation-demo">
                 <div class="stepno">03 · 持续执行</div>
                 <h4>Automation</h4>
                 <p>
@@ -1598,6 +1599,12 @@
                     运行结果 · 处理步骤、状态、产物与下一步
                   </figcaption>
                 </figure>
+                <div class="automation-demo-entry">
+                  <a class="automation-demo-launch" data-automation-launch
+                    href="/elo-automation-demo.html" aria-controls="automation-player"
+                    aria-expanded="false">试用 Automation Demo</a>
+                  <span>交互原型 · 示例数据</span>
+                </div>
                 <ul class="agentrules">
                   <li><b>定义与运行分开</b>任务可复用，每次执行独立留痕。</li>
                   <li><b>异常可见</b>失败原因、等待确认和下一步清楚展示。</li>
@@ -1605,6 +1612,19 @@
                 </ul>
               </article>
             </div>
+            <section class="automation-player" id="automation-player" aria-labelledby="automation-player-title" hidden>
+              <div class="automation-player-toolbar">
+                <div>
+                  <h4 id="automation-player-title" tabindex="-1">体验合同待审清单</h4>
+                  <p>点击任务卡片，在运行记录里打开失败的一次，试试恢复并检查交付物。</p>
+                </div>
+                <div class="automation-player-actions">
+                  <a href="/elo-automation-demo.html" target="_blank" rel="noopener">全屏打开</a>
+                  <button type="button" data-automation-close>收起</button>
+                </div>
+              </div>
+              <iframe title="Elo Automation 交互原型" sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe>
+            </section>
             <div class="agentresult">
               <div>
                 <h4>这套设计解决的不是“多放几个 Agent”</h4>
