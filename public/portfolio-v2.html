@@ -18,26 +18,24 @@
       content="https://xuefengxiang-ai-pm-portfolio.candy-pear-9280.chatgpt.site/assets/vla-scene.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0b0e13" />
+    <meta name="theme-color" content="#f7f1e9" />
     <title>薛凤翔｜AI 产品经理作品集</title>
     <style>
       :root {
-        --ink: #101318;
-        --ink2: #333943;
-        --muted: #68707d;
-        --paper: #f4f2ec;
-        --surface: #fffdf9;
-        --line: #dcd8cf;
-        --blue: #3157d5;
-        --blue2: #7996ff;
-        --lime: #eaff78;
-        --cyan: #78d5ff;
-        --dark: #0b0e13;
-        --dark2: #151922;
-        --green: #167454;
-        --amber: #9a5d10;
-        --radius: 24px;
-        --shadow: 0 22px 64px rgba(25, 30, 42, 0.1);
+        color-scheme: light;
+        --ink: #2c211e;
+        --ink2: #55443c;
+        --muted: #6e594f;
+        --paper: #f7f1e9;
+        --surface: #fffaf5;
+        --line: #e3d5ca;
+        --inset: #f4eae0;
+        --sand: #ede0d4;
+        --accent: #913c2d;
+        --accent-muted: #b77c68;
+        --accent-soft: #f6e2d8;
+        --green: #406344;
+        --radius: 19px;
       }
       * {
         box-sizing: border-box;
@@ -92,8 +90,8 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        border-bottom: 1px solid rgba(220, 216, 207, 0.78);
-        background: rgba(244, 242, 236, 0.9);
+        border-bottom: 1px solid var(--line);
+        background: rgba(251, 246, 239, 0.94);
         backdrop-filter: blur(18px);
       }
       .navin {
@@ -122,7 +120,7 @@
         color: var(--ink2);
       }
       .links a:hover {
-        color: var(--blue);
+        color: var(--accent);
       }
       .menu {
         display: none;
@@ -141,22 +139,23 @@
         gap: 8px;
         min-height: 44px;
         padding: 10px 18px;
-        border: 1px solid var(--blue);
+        border: 1px solid var(--ink);
         border-radius: 999px;
-        background: var(--blue);
+        background: var(--ink);
         color: #fff;
         font-size: 14px;
-        font-weight: 780;
+        font-weight: 680;
         transition: 0.18s;
       }
       .btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(49, 87, 213, 0.24);
+        background: #59382d;
+        border-color: #59382d;
+        color: #fff;
       }
       .btn.secondary {
         background: transparent;
-        border-color: rgba(255, 255, 255, 0.28);
-        color: #fff;
+        border-color: var(--accent-muted);
+        color: var(--ink);
       }
       .btn.paper {
         background: var(--surface);
@@ -164,7 +163,7 @@
         color: var(--ink);
       }
       .textlink {
-        color: var(--blue);
+        color: var(--accent);
         font-weight: 760;
       }
       .textlink:hover {
@@ -182,7 +181,7 @@
       }
       .eyebrow {
         margin: 0 0 18px;
-        color: var(--blue);
+        color: var(--accent);
         font-size: 12px;
         font-weight: 820;
         letter-spacing: 0.14em;
@@ -202,7 +201,7 @@
         font-weight: 820;
       }
       h1 em {
-        color: var(--blue);
+        color: var(--accent);
         font-style: normal;
       }
       .lead {
@@ -219,7 +218,7 @@
       }
       .evidence {
         border-block: 1px solid var(--line);
-        background: rgba(255, 253, 249, 0.72);
+        background: #fcf7f0;
       }
       .egrid {
         display: grid;
@@ -234,7 +233,7 @@
       }
       .eitem b {
         display: block;
-        color: var(--blue);
+        color: var(--accent);
         font-size: 31px;
         line-height: 1;
       }
@@ -245,27 +244,18 @@
         font-size: 12px;
       }
       section {
-        padding: 92px 0;
+        padding: clamp(58px, 8vw, 96px) 0;
       }
       .shead {
-        display: grid;
-        grid-template-columns: 0.62fr 1.38fr;
-        gap: 32px;
-        margin-bottom: 38px;
-      }
-      .sindex {
-        color: var(--blue);
-        font-size: 12px;
-        font-weight: 820;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
+        margin-bottom: clamp(24px, 3.5vw, 40px);
       }
       .shead h2 {
-        font-size: clamp(31px, 4.5vw, 54px);
-        font-weight: 800;
+        font: 600 clamp(30px, 4.05vw, 51px)/1.22 'Portfolio Heading Serif', 'Songti SC', 'Noto Serif CJK SC', serif;
+        letter-spacing: -0.018em;
+        text-wrap: balance;
       }
       .shead p {
-        max-width: 720px;
+        max-width: 66ch;
         margin: 12px 0 0;
         color: var(--ink2);
         font-size: 16px;
@@ -275,27 +265,28 @@
       }
       .agentcase {
         overflow: hidden;
-        border-radius: 30px;
-        background: var(--dark);
-        color: #fff;
-        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
       }
       .agentintro {
         display: grid;
         grid-template-columns: 1.15fr 0.85fr;
         gap: 34px;
         padding: 40px 42px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid var(--line);
+        background: #fcf3eb;
       }
       .agentintro h3 {
         max-width: 760px;
         margin-top: 20px;
-        color: #fff;
+        color: var(--ink);
         font-size: clamp(30px, 4vw, 50px);
       }
       .agentintro p {
         margin: 15px 0 0;
-        color: #c5cad4;
+        color: var(--ink2);
       }
       .agentfacts {
         display: grid;
@@ -305,20 +296,20 @@
       }
       .agentfact {
         padding: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid var(--line);
         border-radius: 15px;
-        background: var(--dark2);
+        background: var(--inset);
       }
       .agentfact b {
         display: block;
-        color: var(--lime);
+        color: var(--accent);
         font-size: 11px;
         letter-spacing: 0.08em;
       }
       .agentfact span {
         display: block;
         margin-top: 7px;
-        color: #d4d8df;
+        color: var(--ink2);
         font-size: 12px;
       }
       .agentflow {
@@ -327,34 +318,34 @@
       }
       .agentstep {
         padding: 34px 28px;
-        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        border-right: 1px solid var(--line);
       }
       .agentstep:last-child {
         border-right: 0;
       }
       .stepno {
-        color: var(--lime);
+        color: var(--accent);
         font-size: 12px;
         font-weight: 820;
         letter-spacing: 0.12em;
       }
       .agentstep h4 {
         margin-top: 13px;
-        color: #fff;
+        color: var(--ink);
         font-size: 25px;
       }
       .agentstep > p {
         min-height: 72px;
         margin: 10px 0 20px;
-        color: #bfc5cf;
+        color: var(--ink2);
         font-size: 13px;
       }
       .agentshot {
         overflow: hidden;
         margin: 0;
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--line);
         border-radius: 16px;
-        background: #101318;
+        background: var(--inset);
       }
       .agentshot img {
         display: block;
@@ -365,8 +356,8 @@
       }
       .agentshot figcaption {
         padding: 10px 12px;
-        color: #aeb6c4;
-        background: #171b23;
+        color: var(--muted);
+        background: var(--inset);
         font-size: 11px;
       }
       .agentrules {
@@ -376,28 +367,28 @@
       }
       .agentrules li {
         padding: 10px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        color: #c9ced7;
+        border-top: 1px solid var(--line);
+        color: var(--ink2);
         font-size: 12px;
       }
       .agentrules b {
         display: block;
-        color: #fff;
+        color: var(--ink);
       }
       .agentresult {
         display: grid;
         grid-template-columns: 0.9fr 1.1fr;
         gap: 28px;
         padding: 30px 42px 36px;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 1px solid var(--line);
       }
       .agentresult h4 {
-        color: #fff;
+        color: var(--ink);
         font-size: 23px;
       }
       .agentresult p {
         margin: 10px 0 0;
-        color: #bfc5cf;
+        color: var(--ink2);
         font-size: 13px;
       }
       .agentresult ul {
@@ -411,14 +402,14 @@
       .agentresult li {
         padding: 15px;
         border-radius: 14px;
-        background: var(--dark2);
-        color: #c9ced7;
+        background: var(--inset);
+        color: var(--ink2);
         font-size: 12px;
       }
       .agentresult li b {
         display: block;
         margin-bottom: 5px;
-        color: var(--lime);
+        color: var(--accent);
       }
       .prototypeproof {
         display: grid;
@@ -426,24 +417,24 @@
         gap: 24px;
         align-items: center;
         padding: 26px 42px;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        background: #171b22;
+        border-top: 1px solid var(--line);
+        background: var(--inset);
       }
       .prototypeproof small {
         display: block;
-        color: var(--lime);
+        color: var(--accent);
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.1em;
       }
       .prototypeproof h4 {
         margin-top: 8px;
-        color: #fff;
+        color: var(--ink);
         font-size: 20px;
       }
       .prototypeproof p {
         margin: 8px 0 0;
-        color: #bfc5cf;
+        color: var(--ink2);
         font-size: 13px;
       }
       .prototypeproof .proofaction {
@@ -456,8 +447,8 @@
         min-height: 44px;
         padding: 0 18px;
         border-radius: 999px;
-        background: var(--lime);
-        color: #11151b;
+        background: var(--ink);
+        color: #fff;
         font-size: 13px;
         font-weight: 800;
         text-decoration: none;
@@ -474,9 +465,9 @@
       .grokcase {
         overflow: hidden;
         border: 1px solid var(--line);
-        border-radius: 28px;
+        border-radius: var(--radius);
         background: var(--surface);
-        box-shadow: var(--shadow);
+
       }
       .grokintro {
         display: grid;
@@ -501,11 +492,11 @@
         padding: 16px;
         border: 1px solid var(--line);
         border-radius: 15px;
-        background: #f6f3ec;
+        background: var(--inset);
       }
       .grokfact b {
         display: block;
-        color: var(--blue);
+        color: var(--accent);
         font-size: 11px;
         letter-spacing: 0.07em;
       }
@@ -549,9 +540,10 @@
       .grokdecision {
         margin-top: 22px;
         padding: 17px 18px;
-        border-left: 4px solid var(--blue);
-        background: #edf1ff;
-        color: #26345b;
+        border: 1px solid #e6cabc;
+        border-radius: 12px;
+        background: var(--inset);
+        color: var(--ink2);
         font-size: 13px;
       }
       .grokgallery {
@@ -565,7 +557,7 @@
         margin: 0;
         border: 1px solid var(--line);
         border-radius: 15px;
-        background: #f0eee8;
+        background: var(--inset);
       }
       .grokshot:first-child {
         grid-column: 1/-1;
@@ -586,24 +578,24 @@
         background: #fff;
         font-size: 11px;
       }
-      .grokcase .chip.blue {
-        color: #2949b3;
-        border-color: #cbd5ff;
-        background: #edf1ff;
+      .grokcase .chip.accent {
+        color: var(--accent);
+        border-color: #dfb9a9;
+        background: var(--accent-soft);
       }
       .grokcase .chip.boundary {
-        border-color: #ead8bc;
-        background: #fff6e8;
+        border-color: #e6d2bc;
+        background: #f6ecdf;
       }
       #vla {
         background: var(--surface);
       }
       .vla {
         overflow: hidden;
-        border-radius: 30px;
-        background: var(--dark);
-        color: #fff;
-        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
       }
       .vlatop {
         padding: 40px 42px 30px;
@@ -623,30 +615,30 @@
         font-weight: 760;
       }
       .chip.live {
-        color: #d8ff8d;
-        border: 1px solid rgba(234, 255, 120, 0.3);
-        background: rgba(234, 255, 120, 0.12);
+        color: var(--green);
+        border: 1px solid #c7d5bf;
+        background: #ebf0e5;
       }
       .chip.boundary {
-        color: #ffe1ad;
-        border: 1px solid rgba(255, 193, 101, 0.26);
-        background: rgba(154, 93, 16, 0.2);
+        color: #77491f;
+        border: 1px solid #e6d2bc;
+        background: #f6ecdf;
       }
-      .chip.blue {
-        color: #d6e0ff;
-        border: 1px solid rgba(121, 150, 255, 0.28);
-        background: rgba(49, 87, 213, 0.18);
+      .chip.accent {
+        color: var(--accent);
+        border: 1px solid #dfb9a9;
+        background: var(--accent-soft);
       }
       .vlatop h2 {
         max-width: 920px;
         margin-top: 22px;
-        color: #fff;
+        color: var(--ink);
         font-size: clamp(31px, 4.6vw, 56px);
       }
       .vlatop p {
         max-width: 900px;
         margin: 16px 0 0;
-        color: #c5cad4;
+        color: var(--ink2);
         font-size: 16px;
       }
       .vlabuttons {
@@ -658,9 +650,9 @@
       .frame {
         position: relative;
         margin: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        background: #151922;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--inset);
       }
       .frame img {
         display: block;
@@ -672,8 +664,8 @@
       .shot figcaption,
       .external figcaption {
         padding: 10px 14px;
-        color: #aeb6c4;
-        background: #171b23;
+        color: var(--muted);
+        background: var(--inset);
         font-size: 11px;
       }
       .framebadge {
@@ -682,8 +674,8 @@
         top: 20px;
         padding: 8px 12px;
         border-radius: 999px;
-        color: #101318;
-        background: var(--lime);
+        color: var(--ink);
+        background: #f6e2d8;
         font-size: 11px;
         font-weight: 820;
         letter-spacing: 0.06em;
@@ -691,11 +683,11 @@
       .metr {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid var(--line);
       }
       .metric {
         padding: 25px;
-        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        border-right: 1px solid var(--line);
       }
       .metric:last-child {
         border-right: 0;
@@ -703,20 +695,20 @@
       .metric b {
         display: block;
         font-size: 31px;
-        color: #fff;
+        color: var(--ink);
         line-height: 1;
       }
       .metric span {
         display: block;
         margin-top: 8px;
-        color: #9da6b3;
+        color: var(--muted);
         font-size: 11px;
       }
       .danger b {
-        color: #ff9c94;
+        color: var(--accent);
       }
       .good b {
-        color: var(--lime);
+        color: var(--green);
       }
       .story {
         display: grid;
@@ -727,7 +719,7 @@
       }
       .storycopy h3 {
         font-size: 28px;
-        color: #fff;
+        color: var(--ink);
       }
       .chain {
         list-style: none;
@@ -736,8 +728,8 @@
       }
       .chain li {
         padding: 14px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        color: #cbd0d8;
+        border-top: 1px solid var(--line);
+        color: var(--ink2);
         font-size: 14px;
       }
       .chain li:first-child {
@@ -746,7 +738,7 @@
       .chain b {
         display: block;
         margin-bottom: 4px;
-        color: #fff;
+        color: var(--ink);
       }
       .gallery {
         display: grid;
@@ -757,9 +749,9 @@
       .shot {
         overflow: hidden;
         margin: 0;
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--line);
         border-radius: 16px;
-        background: #101318;
+        background: var(--inset);
       }
       .shot:first-child {
         grid-column: 1/-1;
@@ -782,14 +774,14 @@
       }
       .sourcebar a {
         padding: 7px 11px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid var(--line);
         border-radius: 999px;
-        color: #cbd3df;
+        color: var(--ink2);
         font-size: 11px;
       }
       .sourcebar a:hover {
-        border-color: var(--blue2);
-        color: #fff;
+        border-color: var(--accent-muted);
+        color: var(--ink);
       }
       #model {
         background: var(--paper);
@@ -822,9 +814,9 @@
       .pipe {
         padding: 14px 10px;
         border-radius: 13px;
-        background: #ecf0ff;
+        background: var(--accent-soft);
         text-align: center;
-        color: #223d9a;
+        color: var(--accent);
         font-size: 12px;
         font-weight: 800;
       }
@@ -843,14 +835,14 @@
       .bar {
         height: 12px;
         border-radius: 99px;
-        background: #ece9e1;
+        background: var(--sand);
         overflow: hidden;
       }
       .bar i {
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, var(--blue), var(--blue2));
+        background: linear-gradient(90deg, var(--accent), var(--accent-muted));
       }
       .barrow b {
         color: var(--ink);
@@ -859,7 +851,7 @@
         margin-top: 22px;
         padding: 14px 16px;
         border-radius: 14px;
-        background: #f0eee7;
+        background: var(--inset);
         color: var(--muted);
         font-size: 12px;
       }
@@ -885,11 +877,12 @@
         margin-top: 18px;
         padding: 30px;
         border-radius: var(--radius);
-        background: var(--dark);
-        color: #fff;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
       }
       .decisionboard h3 {
-        color: #fff;
+        color: var(--ink);
         font-size: 27px;
       }
       .strategy {
@@ -897,20 +890,20 @@
         grid-template-columns: repeat(4, 1fr);
         gap: 1px;
         margin-top: 22px;
-        background: rgba(255, 255, 255, 0.12);
+        background: var(--line);
       }
       .strategy article {
         padding: 20px;
-        background: var(--dark2);
+        background: var(--inset);
       }
       .strategy b {
         display: block;
-        color: var(--lime);
+        color: var(--accent);
         font-size: 13px;
       }
       .strategy p {
         margin: 9px 0 0;
-        color: #b9c0cb;
+        color: var(--ink2);
         font-size: 12px;
       }
       #strategy {
@@ -921,14 +914,14 @@
         grid-template-columns: 1.02fr 0.98fr;
         overflow: hidden;
         border: 1px solid #d7d2c5;
-        border-radius: 28px;
-        background: #f8f5ed;
-        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        background: var(--inset);
+
       }
       .casevisual {
         position: relative;
         min-height: 470px;
-        background: #eae1d4;
+        background: var(--sand);
       }
       .casevisual img {
         width: 100%;
@@ -987,7 +980,7 @@
         background: var(--surface);
       }
       .morecard span {
-        color: var(--blue);
+        color: var(--accent);
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 0.08em;
@@ -1007,8 +1000,8 @@
       }
       #contact {
         padding: 76px 0;
-        background: var(--dark);
-        color: #fff;
+        background: linear-gradient(118deg, #fbf6ef 10%, #f2e2d7);
+        color: var(--ink);
       }
       .contact {
         display: grid;
@@ -1018,19 +1011,20 @@
       }
       .contact h2 {
         max-width: 760px;
-        color: #fff;
-        font-size: clamp(31px, 4.8vw, 56px);
+        color: var(--ink);
+        font: 600 clamp(30px, 4.05vw, 51px)/1.22 'Portfolio Heading Serif', 'Songti SC', 'Noto Serif CJK SC', serif;
+        text-wrap: balance;
       }
       .contact p {
         margin: 16px 0 0;
-        color: #b9c0ca;
+        color: var(--ink2);
       }
       .details {
         display: flex;
         flex-wrap: wrap;
         gap: 8px 16px;
         margin-top: 20px;
-        color: #d6dbe3;
+        color: var(--ink2);
         font-size: 14px;
       }
       .details a {
@@ -1045,9 +1039,9 @@
       }
       footer {
         padding: 24px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        background: var(--dark);
-        color: #858d99;
+        border-top: 1px solid var(--line);
+        background: #f9f1e9;
+        color: var(--muted);
         font-size: 12px;
       }
       .footerin {
@@ -1056,7 +1050,7 @@
         gap: 20px;
       }
       :focus-visible {
-        outline: 3px solid rgba(49, 87, 213, 0.42);
+        outline: 3px solid var(--accent);
         outline-offset: 3px;
       }
       .progress {
@@ -1070,10 +1064,10 @@
         display: block;
         width: 0;
         height: 100%;
-        background: var(--blue);
+        background: var(--accent);
       }
       .links a.active {
-        color: var(--blue);
+        color: var(--accent);
       }
       .lightbox {
         width: min(1080px, calc(100% - 32px));
@@ -1081,11 +1075,11 @@
         padding: 0;
         border: 0;
         border-radius: 18px;
-        background: #11151c;
+        background: var(--ink);
         box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
       }
       .lightbox::backdrop {
-        background: rgba(4, 7, 12, 0.78);
+        background: rgba(44, 33, 30, 0.75);
         backdrop-filter: blur(5px);
       }
       .lightbox img {
@@ -1102,7 +1096,7 @@
         border: 1px solid rgba(255, 255, 255, 0.22);
         border-radius: 999px;
         color: #fff;
-        background: rgba(10, 13, 18, 0.78);
+        background: rgba(44, 33, 30, 0.9);
         font: inherit;
         font-size: 12px;
         cursor: pointer;
@@ -1113,7 +1107,6 @@
       }
       @media (max-width: 920px) {
         .herogrid,
-        .shead,
         .grokintro,
         .grokbody,
         .story,
@@ -1161,7 +1154,7 @@
           border: 1px solid var(--line);
           border-radius: 15px;
           background: var(--surface);
-          box-shadow: var(--shadow);
+
         }
         .links.open {
           display: flex;
@@ -1241,7 +1234,7 @@
         }
         .agentstep {
           border-right: 0;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+          border-bottom: 1px solid var(--line);
         }
         .agentstep:last-child {
           border-bottom: 0;
@@ -1291,7 +1284,7 @@
       @media print {
         body {
           background: #fff;
-          color: #101318;
+          color: var(--ink);
           print-color-adjust: exact;
           -webkit-print-color-adjust: exact;
         }
@@ -1390,6 +1383,42 @@
           break-inside: avoid;
         }
       }
+      .btn:is(.secondary, .paper):hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--ink);
+      }
+      @font-face {
+        font-family: 'Portfolio Heading Serif';
+        src: url('/assets/portfolio-heading-serif.woff2') format('woff2');
+        font-style: normal;
+        font-display: swap;
+        font-weight: 600;
+      }
+      ::selection { background: var(--accent-soft); color: var(--ink); }
+      .links a.active { text-decoration: underline; text-underline-offset: 5px; }
+      .source-note { color: var(--muted); padding-block: 7px; font-size: .8125rem; }
+      #top { scroll-margin-top: 68px; }
+      .lightbox button:focus-visible { outline-color: var(--accent-soft); }
+      main > section { border-top: 1px solid var(--line); scroll-margin-top: 68px; }
+      #agent, #adp, #strategy { background: #fcf8f2; }
+      #grok, #model { background: var(--paper); }
+      #vla { background: #f9f2e9; }
+      #more { background: #fbf5ed; }
+      .agentfact, .grokfact { background: var(--inset); }
+      .agentfact b, .grokfact b { font-size: .8125rem; }
+      .agentfact span, .grokfact span, .agentrules li, .agentresult li,
+      .agentintro p, .agentstep > p, .agentresult p, .prototypeproof p,
+      .grokinsights li, .strategy p { font-size: .9rem; }
+      .agentshot figcaption, .grokshot figcaption, .frame figcaption,
+      .shot figcaption, .external figcaption { font-size: .8125rem; line-height: 1.45; }
+      .chip { font-size: .8125rem; }
+      .eitem span { font-size: .875rem; }
+      .strategy { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+      .contact .details a { color: var(--accent); }
+      @media (max-width: 720px) {
+        .agentstep > p { margin-bottom: 15px; }
+      }
     </style>
     <link rel="stylesheet" href="/assets/portfolio-ribbon.css" />
     <link rel="stylesheet" href="/assets/elo-walkthrough.css" />
@@ -1464,7 +1493,6 @@
       <section id="agent">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">01 · Featured case</div>
             <div>
               <h2>Elo Agent 产品系统</h2>
               <p>
@@ -1477,7 +1505,7 @@
               <div>
                 <div class="chips">
                   <span class="chip live">核心闭环可演示</span
-                  ><span class="chip blue">产品定义与交互方案</span
+                  ><span class="chip accent">产品定义与交互方案</span
                   ><span class="chip boundary">生产状态待确认</span>
                 </div>
                 <h3>从一句任务开始，到结果持续交付</h3>
@@ -1659,7 +1687,6 @@
       <section id="grok">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">02 · Product teardowns</div>
             <div>
               <h2>Personal Agent 产品拆解</h2>
               <p>
@@ -1685,9 +1712,9 @@
             <div class="grokintro">
               <div>
                 <div class="chips">
-                  <span class="chip blue">独立调研</span>
-                  <span class="chip blue">产品实测</span>
-                  <span class="chip boundary" style="color: #7a4a0c"
+                  <span class="chip accent">独立调研</span>
+                  <span class="chip accent">产品实测</span>
+                  <span class="chip boundary"
                     >非研发参与</span
                   >
                 </div>
@@ -1853,7 +1880,6 @@
       <section id="adp">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">03 · Agent workflow</div>
             <div>
               <h2>腾讯 ADP 门店促销执行助手</h2>
               <p>
@@ -1865,9 +1891,9 @@
             <div class="grokintro">
               <div>
                 <div class="chips">
-                  <span class="chip blue">个人项目</span>
-                  <span class="chip blue">ADP 内部调试</span>
-                  <span class="chip boundary" style="color: #7a4a0c">合成数据 · 未发布</span>
+                  <span class="chip accent">个人项目</span>
+                  <span class="chip accent">ADP 内部调试</span>
+                  <span class="chip boundary">合成数据 · 未发布</span>
                 </div>
                 <h3>让 Agent 解释业务，让 Workflow 守住执行边界</h3>
                 <p>
@@ -1927,7 +1953,6 @@
       <section id="vla">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">04 · VLA evaluation</div>
             <div>
               <h2>VLA 场景理解与决策评测台</h2>
               <p>
@@ -1940,7 +1965,7 @@
             <div class="vlatop">
               <div class="chips">
                 <span class="chip live">真实 API 输出</span
-                ><span class="chip blue">Bench2Drive Mini · 10 场景</span
+                ><span class="chip accent">Bench2Drive Mini · 10 场景</span
                 ><span class="chip boundary">开环单帧评测</span>
               </div>
               <h2>看见什么，准备怎么开？</h2>
@@ -2034,7 +2059,7 @@
               </div>
             </div>
             <div class="sourcebar">
-              <span style="color: #8f98a7; font-size: 11px; padding: 7px 0"
+              <span class="source-note"
                 >公开研究底座：</span
               ><a
                 href="https://github.com/OpenDriveLab/DriveLM"
@@ -2075,7 +2100,6 @@
       <section id="model">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">05 · Model evaluation</div>
             <div>
               <h2>Google Gemini 与生成式 AI 模型评测</h2>
               <p>
@@ -2087,8 +2111,8 @@
           <div class="evalgrid">
             <article class="evalcard">
               <div class="chips">
-                <span class="chip blue">Gemini 竞品评测</span
-                ><span class="chip boundary" style="color: #7a4a0c"
+                <span class="chip accent">Gemini 竞品评测</span
+                ><span class="chip boundary"
                   >阶段性框架</span
                 >
               </div>
@@ -2199,7 +2223,6 @@
       <section id="strategy">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">06 · Strategy case</div>
             <div>
               <h2>小米生态方向｜智能家居战略研究</h2>
               <p>
@@ -2216,8 +2239,8 @@
             </div>
             <div class="casecopy">
               <div class="chips">
-                <span class="chip blue">小米生态方向</span
-                ><span class="chip boundary" style="color: #7a4a0c"
+                <span class="chip accent">小米生态方向</span
+                ><span class="chip boundary"
                   >脱敏公开</span
                 >
               </div>
@@ -2259,7 +2282,6 @@
       <section id="more">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">07 · More evidence</div>
             <div>
               <h2>更多产品闭环</h2>
               <p>

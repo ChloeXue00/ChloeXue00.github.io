@@ -5,7 +5,7 @@
 .agentstep--walkthrough {
   grid-column: 1 / -1;
   border-inline-end: 0;
-  border-bottom: 1px solid rgb(255 255 255 / .12);
+  border-bottom: 1px solid var(--line);
 }
 
 .agentstep--walkthrough > p { min-height: 0; }
@@ -69,17 +69,17 @@
 .eval-result {
   margin-top: 26px;
   padding-top: 24px;
-  border-top: 1px solid rgb(255 255 255 / .15);
+  border-top: 1px solid var(--line);
 }
-.eval-result h4 { color: #fff; font-size: 22px; }
-.eval-result p { max-width: 76ch; margin: 9px 0 0; color: #c7cdd7; font-size: 14px; }
+.eval-result h4 { color: var(--ink); font-size: 22px; }
+.eval-result p { max-width: 76ch; margin: 9px 0 0; color: var(--ink2); font-size: 14px; }
 .eval-result-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 15px 24px; align-items: start; margin: 17px 0; }
-.eval-result table { width: 100%; border-collapse: collapse; color: #e5eaf2; font-size: 13px; font-variant-numeric: tabular-nums; }
-.eval-result :is(th, td) { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgb(255 255 255 / .14); }
-.eval-result thead th { color: var(--lime); line-height: 1.35; }
-.eval-result ul { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; font-size: 13px; color: #c7cdd7; }
-.eval-result li b { display: block; color: #fff; }
-.eval-result .eval-scope { margin-top: 9px; color: #b5bdcc; font-size: 12px; }
+.eval-result table { width: 100%; border-collapse: collapse; color: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.eval-result :is(th, td) { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.eval-result thead th { color: var(--accent); line-height: 1.35; }
+.eval-result ul { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; font-size: 13px; color: var(--ink2); }
+.eval-result li b { display: block; color: var(--ink); }
+.eval-result .eval-scope { margin-top: 9px; color: var(--muted); font-size: 12px; }
 .contact .contact-intro { max-width: 52ch; line-height: 1.72; }
 
 @media (max-width: 900px) {
@@ -106,7 +106,7 @@
   align-items: center;
   gap: 10px 16px;
   margin-top: 16px;
-  color: #c9ced7;
+  color: var(--ink2);
   font-size: .875rem;
 }
 .automation-demo-launch,
@@ -117,26 +117,26 @@
   justify-content: center;
   min-height: 42px;
   padding: 8px 14px;
-  border: 1px solid #465367;
+  border: 1px solid var(--accent-muted);
   border-radius: 9px;
-  background: #1a2332;
-  color: #eef3ff;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
 }
 .automation-demo-launch:hover,
-.automation-player-actions :is(a, button):hover { background: #2b3c57; }
+.automation-player-actions :is(a, button):hover { background: var(--accent-soft); }
 .automation-demo-entry a:focus-visible,
-.automation-player-actions :is(a, button):focus-visible { outline: 2px solid #c2d4ff; outline-offset: 3px; }
+.automation-player-actions :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .automation-player {
   margin: 0 clamp(16px, 2.6vw, 32px) 28px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid #354154;
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: #171f2c;
+  background: var(--inset);
   scroll-margin-top: 90px;
 }
 .automation-player-toolbar {
@@ -146,17 +146,17 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  color: #fff;
+  color: var(--ink);
 }
 .automation-player-toolbar h4 { color: inherit; margin-bottom: 3px; }
-.automation-player-toolbar p { color: #c9ced7; font-size: .875rem; line-height: 1.6; }
+.automation-player-toolbar p { color: var(--ink2); font-size: .875rem; line-height: 1.6; }
 .automation-player-actions { display: flex; flex-wrap: wrap; gap: 8px; font-size: .875rem; }
 .automation-player iframe {
   display: block;
   width: 100%;
   height: clamp(500px, 72vh, 700px);
   border: 0;
-  background: #f7f9fc;
+  background: var(--paper);
 }
 @media (max-width: 540px) {
   .automation-player { margin-inline: 10px; }
