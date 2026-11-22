@@ -217,32 +217,6 @@
         gap: 12px;
         margin-top: 32px;
       }
-      .heroaside {
-        padding: 26px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-        box-shadow: var(--shadow);
-      }
-      .heroaside b {
-        display: block;
-        color: var(--blue);
-        font-size: 12px;
-        letter-spacing: 0.1em;
-      }
-      .heroaside p {
-        margin: 14px 0 0;
-        color: var(--ink2);
-        font-size: 15px;
-      }
-      .heroaside hr {
-        border: 0;
-        border-top: 1px solid var(--line);
-        margin: 22px 0;
-      }
-      .heroaside strong {
-        font-size: 18px;
-      }
       .evidence {
         border-block: 1px solid var(--line);
         background: rgba(255, 253, 249, 0.72);
@@ -1362,9 +1336,6 @@
         .hero {
           padding: 18px 0 28px;
         }
-        .heroaside {
-          box-shadow: none;
-        }
         .eitem {
           padding: 16px;
         }
@@ -1444,6 +1415,8 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="/assets/portfolio-ribbon.css" />
+    <script defer src="/assets/portfolio-ribbon.js"></script>
   </head>
   <body>
     <div class="progress" aria-hidden="true"><i></i></div>
@@ -1463,37 +1436,30 @@
       </div>
     </nav>
     <main id="main">
-      <header class="hero" id="top">
+      <header class="hero ribbon-hero" id="top">
         <div class="wrap herogrid">
           <div>
-            <p class="eyebrow">
-              AI Product Manager · Agent Products · Evaluation
-            </p>
-            <h1>把复杂任务，变成<br /><em>可控、可交付</em>的 Agent 产品。</h1>
-            <p class="lead">
-              我设计 Agent
-              如何接收任务、分工协作和持续执行，让用户知道谁在做、做到哪一步、何时需要确认。
-            </p>
+            <h1><span>把复杂任务，</span><span>变成<em>可控的交付</em>。</span></h1>
+            <p class="lead">我设计 Agent 如何接收任务、分工协作和持续执行，让用户知道谁在做、做到哪一步、何时需要确认。</p>
             <div class="actions">
-              <a class="btn" href="#agent">先看 Agent 产品案例</a
-              ><a
-                class="btn paper"
-                href="薛凤翔_AI产品经理作品集_Agent与AI评测.pdf"
-                download
-                >下载 PDF 作品集</a
-              >
-              <a class="btn paper" href="/minimax-audio.html">MiniMax Audio 营销案例</a>
+              <a class="btn" href="#agent">查看 Agent 案例</a>
+              <a class="btn paper" href="薛凤翔_AI产品经理作品集_Agent与AI评测.pdf" download>下载 PDF 作品集</a>
             </div>
+            <a class="ribbon-case-link" href="/minimax-audio.html">MiniMax Audio 营销案例</a>
           </div>
-          <aside class="heroaside">
-            <b>Agent 产品主线</b>
-            <p>
-              主对话负责发起，团队 Agent 负责协作，Automation 负责持续执行。
-            </p>
-            <hr />
-            <strong>用户只需要控制关键决定。</strong>
-            <p>目标、权限、成本和交付位置明确，其余过程可见、异常可恢复。</p>
-          </aside>
+          <figure class="ribbon-art">
+            <div class="ribbon-stage" id="portfolio-ribbon">
+              <img src="/assets/portfolio-ribbon.jpg" width="1440" height="960" fetchpriority="high" alt="半透明的橙粉色光带在三块玻璃之间起伏。" />
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <figcaption class="ribbon-caption">
+              <details>
+                <summary>动效制作 · AI 原图与 WebGL</summary>
+                <p>用 AI 生成原图，以透明玻璃和暖色光带呈现层次。再用 WebGL 沿光带局部扭曲纹理，让高光和形变随时间流动。移动鼠标时，光带也会轻微偏转。</p>
+              </details>
+              <button class="ribbon-toggle" type="button" aria-controls="portfolio-ribbon" hidden>播放动效</button>
+            </figcaption>
+          </figure>
         </div>
       </header>
       <div class="evidence">
