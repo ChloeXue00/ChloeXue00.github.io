@@ -1,0 +1,101 @@
+.agentflow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.agentstep--walkthrough {
+  grid-column: 1 / -1;
+  border-inline-end: 0;
+  border-bottom: 1px solid rgb(255 255 255 / .12);
+}
+
+.agentstep--walkthrough > p { min-height: 0; }
+
+.agentstep--walkthrough .agentrules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.elo-walkthrough {
+  --demo-ink: #24304a;
+  --demo-blue: #2d51c4;
+  --demo-muted: #556480;
+  --demo-line: #d9e2f1;
+  --demo-panel: #f5f8fe;
+  background: var(--demo-panel);
+  color: var(--demo-ink);
+}
+
+.elo-demo-bar, .elo-demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+}
+
+.elo-demo-bar { border-bottom: 1px solid var(--demo-line); background: #fff; }
+.elo-demo-bar strong { color: var(--demo-blue); font-size: 16px; }
+.elo-demo-bar span { color: var(--demo-muted); font-size: 12px; }
+.elo-demo-body { display: grid; grid-template-columns: minmax(134px, .35fr) minmax(0, 1.65fr); }
+.elo-demo-docs { padding: 22px 16px; border-right: 1px solid var(--demo-line); background: #edf2fc; color: var(--demo-muted); font-size: 13px; }
+.elo-demo-docs ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.elo-demo-docs li + li { margin-top: 7px; }
+.elo-demo-workspace { display: grid; align-items: start; min-height: 260px; padding: clamp(18px, 3vw, 34px); }
+
+.elo-demo-scene :is(h5, p, ul, ol) { margin: 0; }
+.elo-demo-scene h5 { color: var(--demo-ink); font-size: clamp(18px, 2.1vw, 24px); letter-spacing: -.02em; }
+.elo-demo-scene p { color: var(--demo-muted); font-size: 13px; margin-top: 7px; }
+.elo-demo-scene ul, .elo-demo-scene ol { margin-top: 12px; padding-left: 20px; font-size: 14px; }
+.elo-demo-scene li + li { margin-top: 4px; }
+.elo-demo-prompt { margin-top: 11px; padding: 11px 14px; border: 1px solid #cfdaef; border-radius: 11px; background: #fff; font-size: 14px; }
+.elo-demo-scene .elo-demo-draft { padding: 10px 13px 10px 30px; border-radius: 10px; background: #fff; }
+.elo-demo-draft small { color: var(--demo-blue); white-space: nowrap; }
+.elo-demo-footer { border-top: 1px solid #cdd8ec; background: #edf2fb; }
+.elo-demo-steps { display: flex; flex-wrap: wrap; gap: 5px; }
+.elo-walkthrough button { font: inherit; font-size: 13px; min-height: 35px; cursor: pointer; }
+.elo-walkthrough button:focus-visible { outline: 2px solid #3157d5; outline-offset: 3px; }
+.elo-demo-step { padding: 4px 10px; color: #405172; border: 1px solid transparent; border-radius: 7px; background: transparent; }
+.elo-demo-step[aria-current="step"] { color: #243e9b; border-color: #c2d0f0; background: #dde8ff; font-weight: 720; }
+.elo-demo-step:hover { background: #e1eaff; }
+.elo-demo-action { margin-top: 13px; padding: 5px 13px; color: #fff; border: 1px solid #3453bb; border-radius: 8px; background: var(--demo-blue); font-weight: 700; }
+.elo-demo-action:hover { background: #203eaa; }
+.elo-demo-toggle { flex: none; padding: 4px 10px; color: #293b65; border: 1px solid #bbcbe9; border-radius: 8px; background: #fff; font-weight: 700; }
+.elo-walkthrough:not([data-ready]) [data-demo-ui], .elo-walkthrough [hidden] { display: none !important; }
+.elo-walkthrough[data-ready] .elo-demo-scene:not([hidden]) { animation: elo-demo-enter 240ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes elo-demo-enter { from { opacity: .66; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.eval-result {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / .15);
+}
+.eval-result h4 { color: #fff; font-size: 22px; }
+.eval-result p { max-width: 76ch; margin: 9px 0 0; color: #c7cdd7; font-size: 14px; }
+.eval-result-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 15px 24px; align-items: start; margin: 17px 0; }
+.eval-result table { width: 100%; border-collapse: collapse; color: #e5eaf2; font-size: 13px; font-variant-numeric: tabular-nums; }
+.eval-result :is(th, td) { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgb(255 255 255 / .14); }
+.eval-result thead th { color: var(--lime); line-height: 1.35; }
+.eval-result ul { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; font-size: 13px; color: #c7cdd7; }
+.eval-result li b { display: block; color: #fff; }
+.eval-result .eval-scope { margin-top: 9px; color: #b5bdcc; font-size: 12px; }
+.contact .contact-intro { max-width: 52ch; line-height: 1.72; }
+
+@media (max-width: 900px) {
+  .agentflow { grid-template-columns: minmax(0, 1fr); }
+  .eval-result-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .elo-demo-body { grid-template-columns: minmax(0, 1fr); }
+  .elo-demo-docs { display: none; }
+  .elo-demo-workspace { min-height: 270px; padding: 17px 13px; }
+  .elo-demo-bar, .elo-demo-footer { padding: 10px 12px; }
+  .elo-demo-step { padding-inline: 7px; }
+  .agentstep--walkthrough .agentrules { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elo-walkthrough[data-ready] .elo-demo-scene:not([hidden]) { animation: none; }
+}

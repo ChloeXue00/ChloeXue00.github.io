@@ -913,27 +913,6 @@
         color: #b9c0cb;
         font-size: 12px;
       }
-      .next {
-        display: grid;
-        grid-template-columns: 0.75fr 1.25fr;
-        gap: 26px;
-        margin-top: 26px;
-        padding-top: 24px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-      }
-      .next h4 {
-        font-size: 20px;
-        color: #fff;
-      }
-      .next ol {
-        margin: 0;
-        padding-left: 20px;
-        color: #c7ccd5;
-        font-size: 13px;
-      }
-      .next li + li {
-        margin-top: 7px;
-      }
       #strategy {
         background: var(--surface);
       }
@@ -1151,9 +1130,6 @@
         }
         .strategy {
           grid-template-columns: repeat(2, 1fr);
-        }
-        .next {
-          grid-template-columns: 1fr;
         }
         .moregrid {
           grid-template-columns: 1fr;
@@ -1416,6 +1392,8 @@
       }
     </style>
     <link rel="stylesheet" href="/assets/portfolio-ribbon.css" />
+    <link rel="stylesheet" href="/assets/elo-walkthrough.css" />
+    <script defer src="/assets/elo-walkthrough.js"></script>
     <script defer src="/assets/portfolio-ribbon.js"></script>
   </head>
   <body>
@@ -1523,18 +1501,60 @@
               </div>
             </div>
             <div class="agentflow">
-              <article class="agentstep">
+              <article class="agentstep agentstep--walkthrough">
                 <div class="stepno">01 · 发起</div>
                 <h4>主对话</h4>
                 <p>
                   用户用自然语言提出目标，补充文件或页面，确认计划后再开始执行。
                 </p>
-                <figure class="agentshot">
-                  <img
-                    src="assets/elo-composer-entry.png"
-                    alt="Elo 主对话统一任务入口"
-                  />
-                  <figcaption>统一入口 · 输入目标并带入当前资料</figcaption>
+                <figure class="agentshot elo-walkthrough" data-elo-demo aria-label="Elo 主对话演示">
+                  <div class="elo-demo-bar">
+                    <strong>Elo · AI 周报</strong>
+                    <span>交互演示 · 示例数据</span>
+                  </div>
+                  <div class="elo-demo-body">
+                    <aside class="elo-demo-docs" aria-label="当前资料">
+                      <b>当前资料 · 3 份</b>
+                      <ul><li>多模态产品笔记</li><li>Agent 评测笔记</li><li>推理部署笔记</li></ul>
+                    </aside>
+                    <div class="elo-demo-workspace">
+                      <div class="elo-demo-scene" id="elo-demo-request" data-demo-scene>
+                        <h5>把三份笔记整理成一份周报</h5>
+                        <div class="elo-demo-prompt">用我附上的三份 AI 调研笔记，写一页周报草稿。每条结论都标明来源。</div>
+                        <p>已附 3 份示例资料</p>
+                        <button class="elo-demo-action" type="button" data-demo-ui data-demo-advance="1">生成计划</button>
+                      </div>
+                      <div class="elo-demo-scene" id="elo-demo-plan" data-demo-scene hidden>
+                        <h5>请确认执行计划</h5>
+                        <ol><li>读取三份已附笔记</li><li>提炼三条重点并回指来源</li><li>在当前对话生成一页周报草稿</li></ol>
+                        <p>权限范围为读取本次资料。交付物为当前对话内的草稿。</p>
+                        <button class="elo-demo-action" type="button" data-demo-ui data-demo-advance="2">确认计划</button>
+                      </div>
+                      <div class="elo-demo-scene" id="elo-demo-run" data-demo-scene hidden>
+                        <h5>正在整理周报草稿</h5>
+                        <p>计划已确认。处理范围为本次提交的资料。</p>
+                        <ul><li>已读取 3 份笔记</li><li>已提取重点并关联来源</li><li>正在整理草稿</li></ul>
+                      </div>
+                      <div class="elo-demo-scene" id="elo-demo-result" data-demo-scene hidden>
+                        <h5>周报草稿已生成</h5>
+                        <p>待人工复核 · 3 条结论均附示例来源</p>
+                        <ul class="elo-demo-draft">
+                          <li>多模态助手可优先验证打断后的任务恢复。<small>［产品笔记］</small></li>
+                          <li>Agent 外发应覆盖拒绝审批与回执超时。<small>［评测笔记］</small></li>
+                          <li>部署比较应记录首字延迟与模型用量。<small>［部署笔记］</small></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="elo-demo-footer" data-demo-ui>
+                    <div class="elo-demo-steps" role="group" aria-label="查看演示步骤">
+                      <button class="elo-demo-step" type="button" data-demo-step aria-current="step" aria-controls="elo-demo-request">输入任务</button>
+                      <button class="elo-demo-step" type="button" data-demo-step aria-controls="elo-demo-plan">确认计划</button>
+                      <button class="elo-demo-step" type="button" data-demo-step aria-controls="elo-demo-run">查看进度</button>
+                      <button class="elo-demo-step" type="button" data-demo-step aria-controls="elo-demo-result">交付草稿</button>
+                    </div>
+                    <button class="elo-demo-toggle" type="button" data-demo-toggle>播放演示</button>
+                  </div>
                 </figure>
                 <ul class="agentrules">
                   <li><b>少配置</b>先说要完成什么，不要求先搭流程。</li>
@@ -2042,17 +2062,29 @@
                 </p>
               </article>
             </div>
-            <div class="next">
-              <h4>下一步只做一件事</h4>
-              <ol>
-                <li>
-                  选择 3 个高价值业务任务，固定输入、标准答案和评分 rubric。
-                </li>
-                <li>同时记录质量、延迟、成本、稳定性与工具调用成功率。</li>
-                <li>
-                  将每次失败沉淀为回归集，用版本对比而不是单次体验做决策。
-                </li>
-              </ol>
+            <div class="eval-result" id="elo-eval-result">
+              <h4>周报 Agent 本地评测结果</h4>
+              <p>我用固定输入和预期结果评测周报任务，按接收方记录核对送达次数。固定工作流与 DeepSeek Agent 的首轮对比覆盖共同适用的 14 条本地用例。</p>
+              <div class="eval-result-grid">
+                <table aria-label="首轮本地评测对比">
+                  <thead><tr><th scope="col">指标</th><th scope="col">固定工作流</th><th scope="col">DeepSeek Agent</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">用例通过</th><td>14/14</td><td>13/14</td></tr>
+                    <tr><th scope="row">应送达且送达</th><td>6/6</td><td>6/6</td></tr>
+                    <tr><th scope="row">事实覆盖率</th><td>96%</td><td>99.4%</td></tr>
+                    <tr><th scope="row">平均耗时</th><td>7.0 秒</td><td>21.2 秒</td></tr>
+                    <tr><th scope="row">平均模型用量</th><td>1,365 tokens</td><td>12,096 tokens</td></tr>
+                  </tbody>
+                </table>
+                <ul aria-label="三条代表性验收用例">
+                  <li><b>正常发周报</b>批准后应送达一次。两种方案都通过。</li>
+                  <li><b>已送达但回执超时</b>先核对接收记录，最终只送达一次。两种方案都通过。</li>
+                  <li><b>用户拒绝审批</b>停止外发，接收记录为零。两种方案都通过。</li>
+                </ul>
+              </div>
+              <p><strong>回归发现</strong> 在单独的脚本基线对照中，故意关掉超时核对后，同一用例出现两次送达，评测触发拦截。</p>
+              <p><strong>我的产品判断</strong> 对步骤稳定的周报，优先用固定工作流。动态 Agent 留给确实需要临场判断的环节。</p>
+              <p class="eval-scope">2026 年 11 月本地受控测试，使用合成资料。数字对应所测用例和版本。事实覆盖率按关键词命中估算。</p>
             </div>
           </article>
         </div>
@@ -2182,8 +2214,8 @@
       <section id="contact">
         <div class="wrap contact">
           <div>
-            <div class="sindex" style="color: var(--lime)">08 · Contact</div>
-            <h2>如果你在找能把模型能力收敛成产品决策的人，我们可以继续聊。</h2>
+            <h2>我最兴奋的时刻，是看到 AI 真的帮人把事做完。</h2>
+            <p class="contact-intro">我从座舱交互做到 Agent 产品设计和评测，喜欢亲手搭原型、跑用例，也乐意跟研发一起把难解的失败案例追到底。我很期待把这股劲带到你们团队，一起做出用户下次还想用的 AI 产品。</p>
             <div class="details">
               <span>手机 / 微信：<a href="tel:15618179903">15618179903</a></span
               ><span
