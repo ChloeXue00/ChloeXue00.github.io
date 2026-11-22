@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="薛凤翔的 AI 产品经理作品集：Agent 产品设计、腾讯 ADP Agent + Workflow 实战、Grok Bot 竞品实测、VLA 与模型评测。"
+      content="薛凤翔的 AI 产品经理作品集，包含 Agent 产品设计、个人 Agent 竞品拆解、腾讯 ADP 实战、VLA 与模型评测。"
     />
     <meta property="og:title" content="薛凤翔｜AI 产品经理作品集" />
     <meta
@@ -1393,7 +1393,9 @@
     </style>
     <link rel="stylesheet" href="/assets/portfolio-ribbon.css" />
     <link rel="stylesheet" href="/assets/elo-walkthrough.css" />
+    <link rel="stylesheet" href="/assets/agent-teardowns.css" />
     <script defer src="/assets/elo-walkthrough.js"></script>
+    <script defer src="/assets/agent-teardowns.js"></script>
     <script defer src="/assets/elo-automation-embed.js"></script>
     <script defer src="/assets/portfolio-ribbon.js"></script>
   </head>
@@ -1407,7 +1409,7 @@
           导航
         </button>
         <div class="links" id="links">
-          <a href="#agent">Agent 产品</a><a href="#grok">竞品实测</a
+          <a href="#agent">Agent 产品</a><a href="#grok">竞品拆解</a
           ><a href="#adp">ADP 实战</a><a href="#vla">VLA 评测</a><a href="#model">模型评测</a
           ><a href="#strategy">战略项目</a><a href="#more">更多案例</a
           ><a href="#contact">联系</a>
@@ -1657,17 +1659,29 @@
       <section id="grok">
         <div class="wrap">
           <div class="shead">
-            <div class="sindex">02 · Product teardown</div>
+            <div class="sindex">02 · Product teardowns</div>
             <div>
-              <h2>Grok Bot 多 Agent 产品实测</h2>
+              <h2>Personal Agent 产品拆解</h2>
               <p>
-                独立体验创建、配置、群聊协作与 Computer
-                Use，不做功能清单，而是还原产品如何让 Agent
-                接任务、找工具和交接工作。
+                从四个产品看同一个问题。用户把任务交出去后，怎么知道谁在做、做到哪一步、什么时候该接手？
               </p>
             </div>
           </div>
-          <article class="grokcase">
+          <div class="teardown-picker" role="group" aria-label="选择产品拆解">
+            <a id="case-tab-grok" href="#teardown-grok" data-teardown-tab>
+              <strong>Grok Bot</strong><span>多 Bot 怎么分工</span><small>交互实测</small>
+            </a>
+            <a id="case-tab-muse" href="#teardown-muse" data-teardown-tab>
+              <strong>Meta Muse</strong><span>用户怎么逐步授权</span><small>公开资料与用户反馈</small>
+            </a>
+            <a id="case-tab-instinct" href="#teardown-instinct" data-teardown-tab>
+              <strong>Instinct</strong><span>聊天里怎么看进度</span><small>公开资料与用户反馈</small>
+            </a>
+            <a id="case-tab-dots" href="#teardown-dots" data-teardown-tab>
+              <strong>ChatGPT Dots</strong><span>跨工具任务怎么续跑</span><small>公开资料与用户反馈</small>
+            </a>
+          </div>
+          <article class="grokcase teardown-panel" id="teardown-grok" aria-labelledby="teardown-grok-title">
             <div class="grokintro">
               <div>
                 <div class="chips">
@@ -1677,7 +1691,7 @@
                     >非研发参与</span
                   >
                 </div>
-                <h3>从“创建一个 Bot”，拆到它如何真正完成工作</h3>
+                <h3 id="teardown-grok-title">Grok Bot 多 Agent 产品实测</h3>
                 <p>
                   我用招聘、项目管理和网页操作等任务逐步测试，记录界面、响应规则与异常，再把观察转成可用于
                   Agent 产品设计的判断。
@@ -1758,6 +1772,78 @@
                   />
                   <figcaption>Computer Use · 执行过程对用户可见</figcaption>
                 </figure>
+              </div>
+            </div>
+          </article>
+          <article class="grokcase teardown-panel teardown-research" id="teardown-muse" aria-labelledby="teardown-muse-title">
+            <div class="teardown-story">
+              <div class="teardown-copy">
+                <p class="teardown-kicker">Meta Muse</p>
+                <h3 id="teardown-muse-title">把日常小事交出去，需要几次成功的体验？</h3>
+                <p>Meta 介绍，Muse 能在后台继续任务，遇到发邮件、购买等需要确认的动作时再回来询问。Alexandr Wang 在访谈里提到，有用户先交给它一件小事，做成了，再试更复杂的事。</p>
+                <p class="teardown-evidence">10 月 19 日的社区研究整理了 20 条 Muse 反馈。邮件、日历和家庭事务是反复被提到的用例，也有用户因隐私顾虑收紧授权。社区样本用于识别需求和障碍。</p>
+                <div class="teardown-sources">
+                  <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" target="_blank" rel="noopener">Meta 发布说明</a>
+                  <a href="https://www.davidsenra.com/episode/alexandr-wang" target="_blank" rel="noopener">Alexandr Wang 访谈</a>
+                  <a href="https://www.reddit.com/r/MetaAI/comments/1wrwwx2/top_three_use_cases_for_muse/" target="_blank" rel="noopener">社区讨论示例</a>
+                </div>
+              </div>
+              <div class="teardown-walk">
+                <h4>邮件场景的授权设计示例</h4>
+                <ol>
+                  <li><strong>先读</strong><span>提醒我哪几封邮件需要回。</span></li>
+                  <li><strong>再起草</strong><span>给其中一封写回复，我来审核。</span></li>
+                  <li><strong>确认后执行</strong><span>核对收件人和内容，再发出。</span></li>
+                </ol>
+                <p>我的判断是从低风险任务起步。每次扩大权限时，让用户先看清用途、范围和撤回方式。</p>
+              </div>
+            </div>
+          </article>
+          <article class="grokcase teardown-panel teardown-research" id="teardown-instinct" aria-labelledby="teardown-instinct-title">
+            <div class="teardown-story">
+              <div class="teardown-copy">
+                <p class="teardown-kicker">Instinct</p>
+                <h3 id="teardown-instinct-title">发条消息就能委托，怎么知道它做到哪了？</h3>
+                <p>Instinct 官网把发消息和打电话作为入口，并说明助理可代用户操作第三方网站与应用。这种入口贴近日常沟通，任务一旦跨多个步骤，用户就需要更明确的进度反馈。</p>
+                <p class="teardown-evidence">10 月 19 日的研究从一条公开讨论串纳入 13 条 Instinct 反馈。有人提到步骤间等待、部分网站访问失败，也有人对代付有顾虑。这个单帖样本只用于提出问题。</p>
+                <div class="teardown-sources">
+                  <a href="https://instinct.com/" target="_blank" rel="noopener">Instinct 官网</a>
+                  <a href="https://instinct.com/privacy-policy" target="_blank" rel="noopener">官方权限与数据说明</a>
+                  <a href="https://www.reddit.com/r/AI_Agents/comments/1wak4is/ive_been_stresstesting_instinct_with_reallife/" target="_blank" rel="noopener">社区讨论原帖</a>
+                </div>
+              </div>
+              <div class="teardown-walk">
+                <h4>订票场景的消息反馈设计示例</h4>
+                <ol>
+                  <li><strong>接单</strong><span>已按日期和预算开始找票。</span></li>
+                  <li><strong>等待确认</strong><span>找到一班合适的车，等你核对价格和退改条件。</span></li>
+                  <li><strong>回传结果</strong><span>确认后发送订单凭证，失败时说明卡在哪一步。</span></li>
+                </ol>
+                <p>我的判断是在原对话里报告关键状态。可用性测试可以看用户无需追问，能否说出当前进度和下一步。</p>
+              </div>
+            </div>
+          </article>
+          <article class="grokcase teardown-panel teardown-research" id="teardown-dots" aria-labelledby="teardown-dots-title">
+            <div class="teardown-story">
+              <div class="teardown-copy">
+                <p class="teardown-kicker">ChatGPT Dots</p>
+                <h3 id="teardown-dots-title">任务跨工具运行，连接一断怎么接着做？</h3>
+                <p>OpenAI 文档介绍，Dot 有自己的云端电脑，可以使用已连接的应用、按计划运行任务。用户可以在活动视图中查看进度，本机电脑访问需要另外授权。</p>
+                <p class="teardown-evidence">10 月 19 日的研究整理了 17 条 Dots 反馈。早期用户既提到主动提醒，也报告过跨设备授权和连接异常。它们提供了值得复测的场景。</p>
+                <div class="teardown-sources">
+                  <a href="https://openai.com/index/introducing-dots/" target="_blank" rel="noopener">OpenAI 发布说明</a>
+                  <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" target="_blank" rel="noopener">官方使用文档</a>
+                  <a href="https://www.reddit.com/r/ChatGPT/comments/1x18myo/are_dots_supposed_to_be_this_bad_or_am_i_using/" target="_blank" rel="noopener">社区讨论示例</a>
+                </div>
+              </div>
+              <div class="teardown-walk">
+                <h4>会议准备任务的恢复设计示例</h4>
+                <ol>
+                  <li><strong>执行前</strong><span>检查日历和资料来源能否访问。</span></li>
+                  <li><strong>遇到阻塞</strong><span>日历已读取，资料账号授权过期。告诉用户去哪重连。</span></li>
+                  <li><strong>从断点继续</strong><span>沿用已确认的会议安排，补齐资料后交付。</span></li>
+                </ol>
+                <p>我的判断是把依赖检查、断点和恢复入口放在任务旁。评测时记录重连后的续跑成功率。</p>
               </div>
             </div>
           </article>
